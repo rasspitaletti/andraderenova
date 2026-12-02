@@ -38,6 +38,7 @@
         if (a.matches(".floating__btn")) a.setAttribute("aria-label", "Conversar pelo WhatsApp (abre em nova aba)");
       });
       $$("[data-whatsapp-label]").forEach((s) => (s.textContent = "Conversar pelo WhatsApp"));
+      $("[data-whatsapp-tip]")?.remove();
       return;
     }
     const tip = $("[data-whatsapp-tip]");
@@ -334,7 +335,7 @@
 
     // carrega o vídeo inteiro em memória quando a seção se aproxima:
     // assim ele pode ser percorrido mesmo em servidores sem suporte a "Range".
-    const source = $("source", video);
+    const source = $$("source", video).find((s) => !s.media || window.matchMedia(s.media).matches);
     const io = new IntersectionObserver((entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
       io.disconnect();

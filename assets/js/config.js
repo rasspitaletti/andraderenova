@@ -7,7 +7,7 @@
  * aparecem como "em breve" e não abrem nenhum link.
  */
 window.SITE_CONFIG = {
-  whatsappNumber: "",
+  whatsappNumber: "5511982481306",
   whatsappMessage: "Olá, Andrade Renova! Gostaria de conversar sobre um projeto.",
   instagramUrl: "https://www.instagram.com/andraderenova/",
 };
